@@ -1,0 +1,22 @@
+# Load necessary libraries
+library(gridExtra)
+library(png)
+library(grid)
+
+# Read the PNG images
+img1 <- readPNG("Input you files path")
+img2 <- readPNG("Input you files path")
+img3 <- readPNG("Input you files path")
+
+# Create raster graphics for each image
+g1 <- rasterGrob(img1, interpolate=TRUE)
+g2 <- rasterGrob(img2, interpolate=TRUE)
+g3 <- rasterGrob(img3, interpolate=TRUE)
+
+# Arrange the images side by side
+grid.arrange(g1, g2, g3, ncol=3)
+
+# Save the output to a PDF file in A4 format
+pdf("output.pdf", width=11.69, height=8.27)  # A4 size in inches (landscape)
+grid.arrange(g1, g2, g3, ncol=3)
+dev.off()
